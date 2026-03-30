@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvsao4b3c2kjl"]
+
+[ext_resource type="Script" uid="uid://dm8tjya8ghue7" path="res://src/entities/Player.cs" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://ciuek47geidqc" path="res://assets/art/puffi.png" id="2_onrkg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_onrkg")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(3, 3)
+polygon = PackedVector2Array(-7, -4, -5, -8, -2, -9, 6, -9, 12, -3, 12, 7, 6, 12, -4, 12, -8, 7, -11, 6, -15, 7, -15, -5, -13, -5, -9, 0)
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]

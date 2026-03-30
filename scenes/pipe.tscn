@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cf7bg4nnviag4"]
+
+[ext_resource type="Script" uid="uid://fclxiap8hkir" path="res://src/entities/Pipe.cs" id="1_8x3ej"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_arpqm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8p0di"]
+size = Vector2(45, 250)
+
+[node name="Pipe" type="Area2D" unique_id=947214621]
+monitoring = false
+script = ExtResource("1_8x3ej")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=187629006]
+position = Vector2(480, 0)
+scale = Vector2(45, 250)
+texture = SubResource("PlaceholderTexture2D_arpqm")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96242828]
+position = Vector2(502.5, 125)
+shape = SubResource("RectangleShape2D_8p0di")

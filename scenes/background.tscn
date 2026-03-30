@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c5604a5xox221"]
+
+[ext_resource type="Script" uid="uid://b2a0g37tqt4fq" path="res://src/background/Background.cs" id="1_cbsqf"]
+[ext_resource type="Script" uid="uid://cbbaq6u0iwulg" path="res://src/background/Parallax2d.cs" id="1_jougr"]
+[ext_resource type="Texture2D" uid="uid://c2opskwirsbvl" path="res://assets/art/background/1.png" id="1_y0upk"]
+[ext_resource type="Script" uid="uid://cb7q383oukvme" path="res://src/background/ParallaxBackgroundLayer.cs" id="2_jougr"]
+
+[node name="Background" type="Node2D"]
+script = ExtResource("1_cbsqf")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(1284.48, 722.52)
+script = ExtResource("1_jougr")
+
+[node name="ParallaxBackgroundLayer" type="Sprite2D" parent="Parallax2D"]
+scale = Vector2(2.23, 2.23)
+texture = ExtResource("1_y0upk")
+offset = Vector2(288, 162)
+script = ExtResource("2_jougr")
+
+[connection signal="RestartScroll" from="." to="Parallax2D" method="RestartScrolling"]
+[connection signal="StopScroll" from="." to="Parallax2D" method="StopScrolling"]

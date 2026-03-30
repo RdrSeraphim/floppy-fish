@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d1ar01lgux2yf"]
+
+[ext_resource type="Script" uid="uid://beshpbrqw1i1a" path="res://src/hud/FPSCounter.cs" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://cririfdvqftul" path="res://src/hud/ScoreCounter.cs" id="2_oo0fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ahhtf"]
+
+[node name="HUD" type="Control" unique_id=1404233524]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FPSCounter" type="Label" parent="." unique_id=446733186]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 360.0
+offset_top = 2.5
+offset_right = 475.0
+offset_bottom = 25.5
+text = "{0} FPS"
+label_settings = SubResource("LabelSettings_ahhtf")
+horizontal_alignment = 2
+script = ExtResource("1_ahhtf")
+
+[node name="ScoreCounter" type="Label" parent="." unique_id=1913347383]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: {0}"
+script = ExtResource("2_oo0fn")
